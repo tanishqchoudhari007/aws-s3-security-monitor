@@ -1,0 +1,12 @@
+{
+  "_comment": "Mirrors the Terraform variables / Lambda environment variables. Use with: python scripts/run_local.py --config config/sample_config.json",
+  "buckets": [
+    "my-company-app-assets",
+    "my-company-backups",
+    "my-company-logs"
+  ],
+  "alert_min_severity": "LOW",
+  "require_kms_encryption": false,
+  "notify_on_clean_scan": false,
+  "sns_topic_arn": ""
+}

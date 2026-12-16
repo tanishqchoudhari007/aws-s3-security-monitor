@@ -1,0 +1,170 @@
+{
+  "scanned_at": "2026-12-15T09:00:00+00:00",
+  "summary": {
+    "buckets_scanned": 4,
+    "checks_total": 10,
+    "checks_passed": 5,
+    "checks_failed": 4,
+    "checks_errored": 1,
+    "high": 2,
+    "medium": 3,
+    "low": 0,
+    "compliance_score": 50.0
+  },
+  "findings": [
+    {
+      "bucket": "demo-public-risk-bucket",
+      "check": "encryption",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "message": "No default server-side encryption configured.",
+      "remediation": "Enable default encryption (SSE-S3 or SSE-KMS): bucket > Properties > Default encryption."
+    },
+    {
+      "bucket": "demo-public-risk-bucket",
+      "check": "public_access_block",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "message": "Block Public Access setting(s) disabled: BlockPublicPolicy, RestrictPublicBuckets.",
+      "remediation": "aws s3api put-public-access-block --bucket demo-public-risk-bucket --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+    },
+    {
+      "bucket": "demo-no-versioning-bucket",
+      "check": "versioning",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "message": "Versioning has never been enabled.",
+      "remediation": "aws s3api put-bucket-versioning --bucket demo-no-versioning-bucket --versioning-configuration Status=Enabled"
+    },
+    {
+      "bucket": "demo-public-risk-bucket",
+      "check": "versioning",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "message": "Versioning is suspended.",
+      "remediation": "aws s3api put-bucket-versioning --bucket demo-public-risk-bucket --versioning-configuration Status=Enabled"
+    },
+    {
+      "bucket": "demo-restricted-bucket",
+      "check": "bucket_access",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "message": "Access denied while reading bucket settings. Check the Lambda role policy.",
+      "remediation": "Fix the error above so the bucket can be checked."
+    }
+  ],
+  "buckets": [
+    {
+      "bucket": "demo-secure-bucket",
+      "status": "COMPLIANT",
+      "checks_passed": 3,
+      "checks_total": 3,
+      "checks": [
+        {
+          "bucket": "demo-secure-bucket",
+          "check": "public_access_block",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "All four Block Public Access settings are enabled.",
+          "remediation": ""
+        },
+        {
+          "bucket": "demo-secure-bucket",
+          "check": "encryption",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Default encryption uses SSE-KMS.",
+          "remediation": ""
+        },
+        {
+          "bucket": "demo-secure-bucket",
+          "check": "versioning",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Versioning is enabled.",
+          "remediation": ""
+        }
+      ]
+    },
+    {
+      "bucket": "demo-no-versioning-bucket",
+      "status": "NON_COMPLIANT",
+      "checks_passed": 2,
+      "checks_total": 3,
+      "checks": [
+        {
+          "bucket": "demo-no-versioning-bucket",
+          "check": "public_access_block",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "All four Block Public Access settings are enabled.",
+          "remediation": ""
+        },
+        {
+          "bucket": "demo-no-versioning-bucket",
+          "check": "encryption",
+          "status": "PASS",
+          "severity": "INFO",
+          "message": "Default encryption uses SSE-S3 (AES256).",
+          "remediation": ""
+        },
+        {
+          "bucket": "demo-no-versioning-bucket",
+          "check": "versioning",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "message": "Versioning has never been enabled.",
+          "remediation": "aws s3api put-bucket-versioning --bucket demo-no-versioning-bucket --versioning-configuration Status=Enabled"
+        }
+      ]
+    },
+    {
+      "bucket": "demo-public-risk-bucket",
+      "status": "NON_COMPLIANT",
+      "checks_passed": 0,
+      "checks_total": 3,
+      "checks": [
+        {
+          "bucket": "demo-public-risk-bucket",
+          "check": "public_access_block",
+          "status": "FAIL",
+          "severity": "HIGH",
+          "message": "Block Public Access setting(s) disabled: BlockPublicPolicy, RestrictPublicBuckets.",
+          "remediation": "aws s3api put-public-access-block --bucket demo-public-risk-bucket --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+        },
+        {
+          "bucket": "demo-public-risk-bucket",
+          "check": "encryption",
+          "status": "FAIL",
+          "severity": "HIGH",
+          "message": "No default server-side encryption configured.",
+          "remediation": "Enable default encryption (SSE-S3 or SSE-KMS): bucket > Properties > Default encryption."
+        },
+        {
+          "bucket": "demo-public-risk-bucket",
+          "check": "versioning",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "message": "Versioning is suspended.",
+          "remediation": "aws s3api put-bucket-versioning --bucket demo-public-risk-bucket --versioning-configuration Status=Enabled"
+        }
+      ]
+    },
+    {
+      "bucket": "demo-restricted-bucket",
+      "status": "ERROR",
+      "checks_passed": 0,
+      "checks_total": 1,
+      "checks": [
+        {
+          "bucket": "demo-restricted-bucket",
+          "check": "bucket_access",
+          "status": "ERROR",
+          "severity": "MEDIUM",
+          "message": "Access denied while reading bucket settings. Check the Lambda role policy.",
+          "remediation": "Fix the error above so the bucket can be checked."
+        }
+      ]
+    }
+  ]
+}

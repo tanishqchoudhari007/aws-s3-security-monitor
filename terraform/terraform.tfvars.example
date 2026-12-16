@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars (which is git-ignored) and edit.
+aws_region         = "ap-south-1"
+notification_email = "you@example.com"
+
+# Option A: learn safely with throw-away demo buckets created by Terraform
+create_demo_buckets = true
+buckets_to_scan     = []
+
+# Option B: scan your own existing buckets (same region as aws_region)
+# create_demo_buckets = false
+# buckets_to_scan     = ["my-company-app-assets", "my-company-backups"]
+
+schedule_expression    = "rate(1 day)"
+alert_min_severity     = "LOW"
+require_kms_encryption = false
+notify_on_clean_scan   = false

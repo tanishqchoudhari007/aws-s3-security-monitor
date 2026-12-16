@@ -1,0 +1,24 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
+*.auto.tfvars
+lambda_package.zip
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Secrets - never commit these
+.env
+*.pem
+credentials
+.env.*
+!.env.example
+# Misc
+response.json
+*.zip
+payload.json
